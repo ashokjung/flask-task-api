@@ -1,0 +1,24 @@
+# Version control & Docker
+.git
+.gitignore
+Dockerfile*
+docker-compose*
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+.flaskvnv
+
+# Dependencies & build outputs
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db

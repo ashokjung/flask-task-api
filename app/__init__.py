@@ -4,6 +4,9 @@ from app.routes import bp as bp
 from app.config import Config
 
 
+ERROR_MESSAGE = "An unexpected error occurred"
+
+
 def create_app(config_object=Config):
     app = Flask(__name__)
     app.config.from_object(config_object)

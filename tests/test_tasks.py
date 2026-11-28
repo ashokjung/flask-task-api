@@ -1,6 +1,7 @@
 import pytest
 
 from app import create_app
+from unittest.mock import patch
 from tests.test_config import TestConfig
 
 @pytest.fixture
@@ -17,6 +18,22 @@ def test_readyz(client):
     response = client.get('/readyz')
     assert response.status_code == 200
     assert response.get_json() == {'status': 'ok'}
+
+def test_readyz_database_exception(client):
+
+ with patch("app.db.session.execute") as mock_execute:
+    mock_execute.side_effect = Exception("Database connection failed")
+    response = client.get("/readyz")
+    print(response.status_code)
+    print(response.get_json())
+    assert response.status_code == 503
+    assert response.get_json() == {
+        "status": "error",
+        "message": "Database connection failed"
+    }
+    print(response.status_code)
+    print(response.get_json())
+    mock_execute.assert_called_once()
 
 def test_list_tasks_empty(client):
     response = client.get('/api/v1/tasks')

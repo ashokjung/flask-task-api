@@ -1,7 +1,7 @@
 import pytest
 
 from app import create_app
-from tests.TestConfig import TestConfig
+from tests.test_config import TestConfig
 
 @pytest.fixture
 def client():

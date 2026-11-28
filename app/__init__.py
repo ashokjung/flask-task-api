@@ -101,7 +101,5 @@ def create_app(config_object=Config):
     }, 504
 
 
-    with app.app_context():
-        db.create_all()
     
     return app
